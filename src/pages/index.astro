@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Lightbox from '../components/Lightbox.astro';
+import BookBand from '../components/BookBand.astro';
+import { findPhoto, photoSrc } from '../data/photos';
+import { services } from '../data/site';
+const hero = findPhoto('midgets-dirt-battle');
+const selected = ['porsche-911-crosswalk', 'indycar-orange-pan', 'dirt-track-sunset', 'indy-500-flyover', 'camaro-studio-angle', 'speedway-wall-bw'].map(findPhoto);
+---
+<Base title="IndyMotoPhoto | Indianapolis automotive and motorsports photographer" description="Vehicle portraits, race coverage and automotive event photography in Indianapolis by Justin Sicking. See the work and request a booking.">
+  <section class="hero dark">
+    <Image src={photoSrc(hero.file)} alt={hero.alt} widths={[800, 1200, 1800, 2560]} sizes="100vw" loading="eager" decoding="sync" fetchpriority="high" />
+    <div class="intro">
+      <h1>Indianapolis automotive and motorsports photographer</h1>
+      <div>
+        <p>From portraits of the car in your garage to wheel-to-wheel racing, I photograph all things that move.</p>
+        <p class="actions"><a class="btn" href="/book/">Request a booking</a><a class="btn ghost" href="/work/">See the work</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="work">
+    <div class="head"><h2>Selected work</h2><a href="/work/">See the full portfolio</a></div>
+    <PhotoGrid photos={selected} />
+  </section>
+
+  <section class="band services" id="services">
+    <div class="head"><h2>What I photograph</h2></div>
+    <ul>
+      {services.map((s) => (
+        <li>
+          <Image src={photoSrc(s.photo)} alt="" widths={[400, 700, 1000]} sizes="(max-width: 700px) 100vw, 45vw" />
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <a href={`/book/?service=${s.id}`}>Ask about {s.name.toLowerCase()}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <BookBand />
+  <Lightbox />
+</Base>
+<style>
+  .hero > img { width: 100%; height: clamp(260px, 56svh, 760px); object-fit: cover; object-position: 50% 38%; }
+  .intro { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px 6vw; align-items: center; padding: clamp(26px, 3.4vw, 52px) var(--gutter); }
+  .intro > div { display: grid; gap: 20px; }
+  .work { padding-block: clamp(44px, 6vw, 88px) 0; }
+  .work .head { padding-inline: var(--gutter); }
+  .head a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  .services ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4.5vw, 64px) clamp(20px, 4vw, 56px); }
+  .services img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; margin-bottom: 18px; }
+  .services li p { max-width: 52ch; margin-top: 6px; }
+  .services li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  @media (max-width: 760px) { .intro, .services ul { grid-template-columns: minmax(0, 1fr); } .hero > img { height: 44svh; } }
+</style>

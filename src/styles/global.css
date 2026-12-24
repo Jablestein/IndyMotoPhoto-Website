@@ -1,0 +1,41 @@
+:root {
+  --black: #131416;
+  --ink: #17181b;
+  --muted: #5c5f66;
+  --rule: #d9dadd;
+  --paper: #ffffff;
+  --signal: #cc3a10;
+  --gap: clamp(6px, 0.8vw, 12px);
+  --gutter: max(5vw, 18px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 'Archivo Variable', Arial, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-stretch: 125%; font-weight: 800; line-height: 1.06; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(30px, 4vw, 54px); }
+h2 { font-size: clamp(26px, 3vw, 40px); }
+h3 { font-size: 21px; font-weight: 700; line-height: 1.25; }
+a[href^='tel:'] { white-space: nowrap; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.band { padding: clamp(48px, 7vw, 104px) var(--gutter); }
+.dark { background: var(--black); color: #fff; }
+.signal { background: var(--signal); color: #fff; }
+.dark :focus-visible, .signal :focus-visible { outline-color: #fff; }
+.prose { max-width: 62ch; display: grid; gap: 1.1em; }
+.muted { color: var(--muted); }
+.dark .muted { color: #b4b7bd; }
+.head { display: flex; flex-wrap: wrap; gap: 10px 40px; align-items: end; justify-content: space-between; margin-bottom: clamp(20px, 2.6vw, 36px); }
+.head p { max-width: 46ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 26px; border: 2px solid var(--signal); border-radius: 3px; background: var(--signal); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #ab2e0a; border-color: #ab2e0a; }
+.btn.ghost { background: none; border-color: currentColor; color: inherit; }
+.btn.ghost:hover { background: rgb(255 255 255 / 0.14); }
+.btn.white { background: #fff; border-color: #fff; color: var(--ink); }
+.btn.white:hover { background: #f1e3de; border-color: #f1e3de; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.skip { position: absolute; left: -999px; top: 0; z-index: 10; padding: 12px 18px; background: #fff; color: #000; }
+.skip:focus { left: 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

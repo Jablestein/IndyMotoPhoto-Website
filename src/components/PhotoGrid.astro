@@ -1,0 +1,38 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { photoSrc, type Photo } from '../data/photos';
+interface Props { photos: Photo[]; flip?: boolean }
+const { photos, flip = false } = Astro.props;
+const groups: Photo[][] = [];
+for (let i = 0; i < photos.length; i += 3) groups.push(photos.slice(i, i + 3));
+const full = Object.fromEntries(
+  await Promise.all(photos.map(async (p) => [p.file, (await getImage({ src: photoSrc(p.file), width: 2200, format: 'webp', quality: 82 })).src])),
+);
+---
+<div class="grid">
+  {groups.map((group, i) => (
+    <div class:list={['group', { flip: (i % 2 === 1) !== flip, short: group.length < 3 }]}>
+      {group.map((p, j) => (
+        <a href={full[p.file]} data-photo data-caption={p.caption} data-alt={p.alt}>
+          <Image src={photoSrc(p.file)} alt={p.alt} widths={[480, 800, 1200, 1700]} sizes={j === 0 ? '(max-width: 700px) 100vw, 60vw' : '(max-width: 700px) 50vw, 30vw'} />
+        </a>
+      ))}
+    </div>
+  ))}
+</div>
+<style>
+  .grid, .group { display: grid; gap: var(--gap); }
+  .group { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .group.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  a { display: block; overflow: hidden; background: #222; aspect-ratio: 3 / 2; }
+  .group:not(.short) a:first-child { grid-row: 1 / span 2; aspect-ratio: auto; }
+  .group.flip:not(.short) a:first-child { grid-column: 2; }
+  .group.short, .group.short.flip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+  a:hover img { transform: scale(1.025); }
+  a:focus-visible { outline-offset: -4px; outline-color: #fff; box-shadow: 0 0 0 4px var(--signal); }
+  @media (max-width: 700px) {
+    .group, .group.flip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .group:not(.short) a:first-child, .group.flip:not(.short) a:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
+  }
+</style>

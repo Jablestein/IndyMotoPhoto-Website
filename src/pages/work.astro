@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import Lightbox from '../components/Lightbox.astro';
+import BookBand from '../components/BookBand.astro';
+import { photos, seriesInfo } from '../data/photos';
+---
+<Base title="Work | IndyMotoPhoto" description="Portfolio of motorsports action, vehicle portraits and race day photography by IndyMotoPhoto in Indianapolis.">
+  <div class="dark page">
+    <div class="top">
+      <h1>The work</h1>
+      <nav aria-label="Portfolio sections">{seriesInfo.map((s) => <a href={`#${s.id}`}>{s.title}</a>)}</nav>
+    </div>
+    {seriesInfo.map((s, i) => (
+      <section id={s.id}>
+        <div class="head"><h2>{s.title}</h2><p class="muted">{s.text}</p></div>
+        <PhotoGrid photos={photos.filter((p) => p.series === s.id)} flip={i === 1} />
+      </section>
+    ))}
+  </div>
+  <BookBand />
+  <Lightbox />
+</Base>
+<style>
+  .top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; padding: clamp(32px, 5vw, 72px) var(--gutter) 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+  section { padding-top: clamp(40px, 5vw, 76px); }
+  .head { padding-inline: var(--gutter); }
+</style>

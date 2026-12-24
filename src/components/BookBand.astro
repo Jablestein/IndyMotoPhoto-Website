@@ -1,0 +1,15 @@
+---
+import { site, mailto } from '../data/site';
+---
+<section class="band signal">
+  <h2>Have a car, a race or an event coming up?</h2>
+  <div>
+    <p>Tell me what you're planning and when. Prefer to talk it through? Call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    <p class="actions"><a class="btn white" href="/book/">Request a booking</a><a class="btn ghost" href={mailto}>Email Justin</a></p>
+  </div>
+</section>
+<style>
+  section { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px 6vw; align-items: center; }
+  div { display: grid; gap: 22px; }
+  @media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
+</style>

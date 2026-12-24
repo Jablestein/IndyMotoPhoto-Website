@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BookBand from '../components/BookBand.astro';
+import { site } from '../data/site';
+import { findPhoto, photoSrc } from '../data/photos';
+const photo = findPhoto('ragtime-racers');
+---
+<Base title="About | IndyMotoPhoto" description="IndyMotoPhoto is the automotive photography brand of Justin Sicking, a Certified Professional Photographer based in Westfield, Indiana.">
+  <Image class="wide" src={photoSrc(photo.file)} alt={photo.alt} widths={[800, 1400, 2200]} sizes="100vw" loading="eager" decoding="sync" />
+  <section class="band">
+    <h1>I'm Justin Sicking, and I like things that move fast</h1>
+    <div class="prose">
+      <p>IndyMotoPhoto is my automotive photography brand, based just north of Indianapolis in Westfield, Indiana. Cars, trucks, motorcycles, boats or planes: if it's your passion, I'd like to help you capture it.</p>
+      <p>I've photographed racing at the Indianapolis 500, the Sonsio Grand Prix, IMSA and USAC's BC39, and I bring the same care to a single car in a dark garage.</p>
+      <p>I'm a PPA Master of Photography, a Certified Professional Photographer and an FAA Part 107 drone pilot.</p>
+      <p>I also photograph sports, events and seniors at <a href={site.sisterSite}>Justin Sicking Photography</a>.</p>
+    </div>
+  </section>
+  <BookBand />
+</Base>
+<style>
+  .wide { width: 100%; height: clamp(240px, 52svh, 680px); object-fit: cover; object-position: 50% 60%; }
+  section { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px 6vw; }
+  @media (max-width: 760px) { section { grid-template-columns: minmax(0, 1fr); } }
+</style>

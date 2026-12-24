@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { site, mailto } from '../data/site';
+import { photoSrc } from '../data/photos';
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const share = await getImage({ src: photoSrc('midgets-dirt-battle'), width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const icon = await getImage({ src: logo, width: 96, height: 96, format: 'png' });
+const nav = [
+  { href: '/work/', label: 'Work' },
+  { href: '/#services', label: 'Services' },
+  { href: '/about/', label: 'About' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: Astro.site,
+  email: site.email,
+  telephone: site.phone,
+  description: 'Automotive and motorsports photography in Indianapolis.',
+  image: new URL(share.src, Astro.site),
+  address: { '@type': 'PostalAddress', addressLocality: 'Westfield', addressRegion: 'IN', addressCountry: 'US' },
+  sameAs: [site.instagram, site.facebook],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(path, Astro.site)} />}
+    <meta name="theme-color" content="#131416" />
+    <link rel="icon" type="image/png" href={icon.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(share.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="dark">
+      <a class="brand" href="/"><Image src={logo} alt="" width={56} height={56} densities={[1, 2]} loading="eager" /><span>IndyMotoPhoto</span></a>
+      <nav aria-label="Main">
+        {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+        <a class="book" href="/book/" aria-current={path === '/book/' ? 'page' : undefined}>Book</a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="dark">
+      <div class="who">
+        <Image src={logo} alt="IndyMotoPhoto logo" width={110} height={110} densities={[1, 2]} />
+        <p>Automotive and motorsports photography.<br />Based in Westfield, Indiana.</p>
+      </div>
+      <ul>
+        <li><a href={mailto}>{site.email}</a></li>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+      </ul>
+      <ul>
+        <li><a href={site.instagram}>Instagram</a></li>
+        <li><a href={site.facebook}>Facebook</a></li>
+      </ul>
+      <p class="other muted">Looking for sports, event or senior photos? Visit <a href={site.sisterSite}>Justin Sicking Photography</a>.</p>
+      <p class="muted copy">© {new Date().getFullYear()} IndyMotoPhoto</p>
+    </footer>
+  </body>
+</html>
+<style>
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px var(--gutter); }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-stretch: 118%; font-size: 18px; }
+  .brand img { width: 56px; }
+  nav { display: flex; align-items: center; gap: clamp(2px, 1.4vw, 18px); }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+  nav .book { padding: 0 20px; border-radius: 3px; background: var(--signal); }
+  footer { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 32px; padding: clamp(40px, 5vw, 72px) var(--gutter) 32px; }
+  .who { display: flex; gap: 22px; align-items: center; }
+  .who img { width: 110px; flex: none; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+  .other { grid-column: 1 / 2; }
+  .copy { grid-column: 2 / -1; }
+  @media (max-width: 760px) { footer { grid-template-columns: minmax(0, 1fr); gap: 20px; } .other, .copy { grid-column: 1; } }
+  @media (max-width: 560px) { .brand span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } nav { gap: 0; } nav a { padding: 0 9px; } nav .book { margin-left: 6px; padding: 0 16px; } }
+</style>

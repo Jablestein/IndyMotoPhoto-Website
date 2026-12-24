@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, mailto } from '../data/site';
+---
+<Base title="Page not found | IndyMotoPhoto" description="Page not found" noindex>
+  <section class="band prose">
+    <h1>That page isn't here</h1>
+    <p>It may have moved. The portfolio and booking form are a click away.</p>
+    <p><a href={mailto}>{site.email}</a> or <a href={site.phoneHref}>{site.phone}</a></p>
+    <p class="actions"><a class="btn" href="/work/">See the work</a></p>
+  </section>
+</Base>
+<style>section { min-height: 55svh; align-content: center; max-width: none; } p { max-width: 60ch; }</style>
